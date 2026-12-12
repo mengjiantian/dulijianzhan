@@ -225,17 +225,17 @@
     <!-- 导航与项目卡片 -->
     <section class="card">
       <div class="grid">
-        <a class="mini-card" href="#notes" onclick="showToast('这里可以链接到你的博客或笔记文章！')">
+        <a class="mini-card" href="#notes" onclick="showToast('我的博客或笔记文章')">
           <span class="tag">Notes · 笔记</span>
           <h3>技术与思考</h3>
           <p>记录建站笔记</p>
         </a>
-        <a class="mini-card" href="#projects" onclick="showToast('这里可以展示你的 GitHub 开源项目或作品集！')">
+        <a class="mini-card" href="#projects" onclick="showToast('我的 GitHub 开源项目或作品集')">
           <span class="tag">Projects · 作品</span>
           <h3>我的项目</h3>
           <p>正在构建的网页应用、脚本工具与实验性产品。</p>
         </a>
-        <a class="mini-card" href="#contact" onclick="copyEmail(789@kp1n.com)">
+        <a class="mini-card" href="#contact" onclick="copyEmail()">
           <span class="tag">Contact · 联系</span>
           <h3>与我取得联系</h3>
           <p>点击即可复制联系邮箱，欢迎交流合作。</p>
@@ -272,7 +272,7 @@
     }
 
     function copyEmail() {
-      const email = 'hello@example.com';
+      const email = '789@kp1n.com';
       navigator.clipboard?.writeText(email);
       alert(`已复制示例邮箱：${email}（你可以在源码中替换为你的真实邮箱）`);
     }
