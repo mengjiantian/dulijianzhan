@@ -203,6 +203,32 @@
       background: rgba(56, 189, 248, 0.15);
       border-color: var(--accent);
     }
+    .project-drawer {
+  display: none;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.project-drawer.open {
+  display: block;
+}
+.project-sublink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: inherit;
+  text-decoration: none;
+  transition: 0.2s;
+}
+.project-sublink:hover {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+}
   </style>
 </head>
 <body>
@@ -230,15 +256,25 @@
           <h3>技术与思考</h3>
           <p>记录建站笔记</p>
         </a>
-        <a class="mini-card" href="#projects" onclick="showToast('我的 GitHub 开源项目或作品集')">
+       <a class="mini-card" href="#projects" onclick="document.getElementById('project-layer-2').classList.toggle('open'); return false;">
           <span class="tag">Projects · 作品</span>
-          <h3>我的项目</h3>
-          <p>正在构建的网页应用、脚本工具与实验性产品。</p>
+          <h3>我的项目 ▾</h3>
+          <p>点击展开项目列表，进入交互式物理实验探究。</p>
+        </a>
         </a>
         <a class="mini-card" href="#contact" onclick="copyEmail()">
           <span class="tag">Contact · 联系</span>
           <h3>与我取得联系</h3>
           <p>点击即可复制联系邮箱，欢迎交流合作。</p>
+        </a>
+      </div>
+      <div id="project-layer-2" class="project-drawer">
+        <a class="project-sublink" href="newton-second-law.html">
+          <div>
+            <strong>牛顿第二定律的实验探究</strong>
+            <p style="font-size: 13px; opacity: 0.75; margin-top: 4px;">调节合外力 F 与小车质量 m，模拟匀加速运动并记录实验数据</p>
+          </div>
+          <span style="color: #38bdf8; font-size: 14px; white-space: nowrap;">进入实验 →</span>
         </a>
       </div>
     </section>
