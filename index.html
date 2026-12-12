@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的数字空间 · Personal Space</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 背景动态光晕 */
+    .glow {
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.25;
+      z-index: -1;
+      pointer-events: none;
+      animation: float 10s ease-in-out infinite alternate;
+    }
+    .glow-1 {
+      background: var(--accent);
+      top: -120px;
+      left: -100px;
+    }
+    .glow-2 {
+      background: var(--accent-2);
+      bottom: -140px;
+      right: -100px;
+      animation-delay: -5s;
+    }
+
+    @keyframes float {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    /* 头部区域 */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-info h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      background: linear-gradient(120deg, #ffffff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-info p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.85rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    /* 网格卡片 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .mini-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(129, 140, 248, 0.4);
+    }
+
+    .mini-card .tag {
+      font-size: 0.78rem;
+      color: var(--accent-2);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .mini-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* 底部交互栏 */
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 0 6px;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <main class="container">
+    <!-- 个人介绍卡片 -->
+    <section class="card hero">
+      <div class="hero-info">
+        <h1>你好，欢迎来到我的独立站点</h1>
+        <p>这是我的个人数字自留地，记录折腾技术、生活灵感与日常输出。<br />站点已通过 Git + Cloudflare Pages 自动部署上线。</p>
+      </div>
+      <div class="status-badge">
+        <span class="dot"></span>
+        <span id="live-clock">站点运行中</span>
+      </div>
+    </section>
+
+    <!-- 导航与项目卡片 -->
+    <section class="card">
+      <div class="grid">
+        <a class="mini-card" href="#notes" onclick="showToast('这里可以链接到你的博客或笔记文章！')">
+          <span class="tag">Notes · 笔记</span>
+          <h3>技术与思考</h3>
+          <p>记录建站笔记、工具折腾经验与日常随笔。</p>
+        </a>
+        <a class="mini-card" href="#projects" onclick="showToast('这里可以展示你的 GitHub 开源项目或作品集！')">
+          <span class="tag">Projects · 作品</span>
+          <h3>我的小项目</h3>
+          <p>正在构建的网页应用、脚本工具与实验性产品。</p>
+        </a>
+        <a class="mini-card" href="#contact" onclick="copyEmail()">
+          <span class="tag">Contact · 联系</span>
+          <h3>与我取得联系</h3>
+          <p>点击即可复制联系邮箱，欢迎交流合作。</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 底部状态栏 -->
+    <footer class="footer-bar">
+      <span id="domain-label">Powered by Cloudflare Pages</span>
+      <button class="btn" onclick="toggleTheme()">切换主题色调</button>
+    </footer>
+  </main>
+
+  <script>
+    // 自动显示当前访问的域名
+    const domainLabel = document.getElementById('domain-label');
+    if (window.location.hostname) {
+      domainLabel.textContent = `© ${new Date().getFullYear()} ${window.location.hostname} · 已安全加密访问`;
+    }
+
+    // 实时时间显示
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('zh-CN', { hour12: false });
+      document.getElementById('live-clock').textContent = `在线 · ${timeStr}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // 轻量提示
+    function showToast(msg) {
+      alert(msg);
+    }
+
+    function copyEmail() {
+      const email = 'hello@example.com';
+      navigator.clipboard?.writeText(email);
+      alert(`已复制示例邮箱：${email}（你可以在源码中替换为你的真实邮箱）`);
+    }
+
+    // 切换主色调
+    let alt = false;
+    function toggleTheme() {
+      alt = !alt;
+      document.documentElement.style.setProperty('--accent', alt ? '#34d399' : '#38bdf8');
+      document.documentElement.style.setProperty('--accent-2', alt ? '#fbbf24' : '#818cf8');
+    }
+  </script>
+</body>
+</html>
