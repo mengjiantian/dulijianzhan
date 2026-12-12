@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>牛顿第二定律实验探究 - F = ma</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172033 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      line-height: 1.6;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+    h1 { font-size: 26px; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+    }
+    .card h2 { font-size: 16px; margin-bottom: 14px; color: var(--accent); }
+    .control { margin-bottom: 16px; }
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .metric {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .metric .val { font-size: 20px; font-weight: 700; color: var(--accent); }
+    .metric .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .track {
+      position: relative;
+      height: 110px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .ground {
+      position: absolute;
+      bottom: 22px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .cart {
+      position: absolute;
+      bottom: 24px;
+      left: 20px;
+      width: 64px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0b0f19;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover { background: rgba(56, 189, 248, 0.3); border-color: var(--accent); }
+    button.secondary { background: rgba(255, 255, 255, 0.06); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    th { color: var(--muted); font-weight: 500; }
+    .formula-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a class="back-btn" href="index.html">← 返回主页</a>
+      <span style="color: var(--muted); font-size: 13px;">控制变量法 · 物理实验探究</span>
+    </div>
+
+    <h1>探究加速度与力、质量的关系（牛顿第二定律）</h1>
+    <p class="subtitle">调节小车总质量 m 与砂桶拉力 F（已平衡摩擦力），观察小车匀加速直线运动并记录多组实验数据。</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. 实验参数调节（控制变量）</h2>
+        <div class="formula-box">
+          核心结论：当小车质量 m 一定时，a ∝ F；当拉力 F 一定时，a ∝ 1/m，即 <strong>F = ma</strong>。
+        </div>
+
+        <div class="control">
+          <label>
+            <span>合外力 F（拉力）</span>
+            <span><strong id="fVal">2.0</strong> N</span>
+          </label>
+          <input id="forceSlider" type="range" min="0.5" max="10" step="0.5" value="2.0" />
+        </div>
+
+        <div class="control">
+          <label>
+            <span>小车及砝码总质量 m</span>
+            <span><strong id="mVal">1.0</strong> kg</span>
+          </label>
+          <input id="massSlider" type="range" min="0.5" max="5" step="0.5" value="1.0" />
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="val" id="aVal">2.00</div>
+            <div class="lbl">加速度 a (m/s²)</div>
+          </div>
+          <div class="metric">
+            <div class="val" id="tVal">0.00</div>
+            <div class="lbl">运动时间 t (s)</div>
+          </div>
+          <div class="metric">
+            <div class="val" id="vVal">0.00</div>
+            <div class="lbl">瞬时速度 v (m/s)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. 气垫导轨 / 小车运动演示</h2>
+        <div class="track" id="track">
+          <div class="cart" id="cart">1.0 kg</div>
+          <div class="ground"></div>
+        </div>
+        <div class="btn-row">
+          <button id="startBtn">释放小车</button>
+          <button id="resetBtn" class="secondary">重置位置</button>
+          <button id="recordBtn" class="secondary">记录本组数据</button>
+        </div>
+        <p style="font-size: 13px; color: var(--muted); margin-top: 12px;">
+          提示：点击“释放小车”观察不同 F 与 m 下的加速快慢；点击“记录本组数据”可将当前 (F, m, a) 写入下方实验数据表对比。
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>3. 实验数据记录表</h2>
+        <button id="clearBtn" class="secondary" style="padding:4px 10px; font-size:12px;">清空记录</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>实验次数</th>
+            <th>合外力 F (N)</th>
+            <th>总质量 m (kg)</th>
+            <th>质量倒数 1/m (kg⁻¹)</th>
+            <th>加速度 a (m/s²)</th>
+          </tr>
+        </thead>
+        <tbody id="recordBody">
+          <tr>
+            <td>示例 1</td>
+            <td>2.0</td>
+            <td>1.0</td>
+            <td>1.00</td>
+            <td>2.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const forceSlider = document.getElementById("forceSlider");
+    const massSlider = document.getElementById("massSlider");
+    const fVal = document.getElementById("fVal");
+    const mVal = document.getElementById("mVal");
+    const aVal = document.getElementById("aVal");
+    const tVal = document.getElementById("tVal");
+    const vVal = document.getElementById("vVal");
+    const cart = document.getElementById("cart");
+    const track = document.getElementById("track");
+    const recordBody = document.getElementById("recordBody");
+
+    let animId = null;
+    let running = false;
+    let startTime = 0;
+    let count = 1;
+
+    function getParams() {
+      const F = parseFloat(forceSlider.value);
+      const m = parseFloat(massSlider.value);
+      const a = F / m;
+      return { F, m, a };
+    }
+
+    function updateDisplay() {
+      const { F, m, a } = getParams();
+      fVal.textContent = F.toFixed(1);
+      mVal.textContent = m.toFixed(1);
+      aVal.textContent = a.toFixed(2);
+      cart.textContent = `${m.toFixed(1)} kg`;
+    }
+
+    function resetSim() {
+      running = false;
+      if (animId) cancelAnimationFrame(animId);
+      cart.style.left = "20px";
+      tVal.textContent = "0.00";
+      vVal.textContent = "0.00";
+    }
+
+    function startSim() {
+      resetSim();
+      running = true;
+      startTime = performance.now();
+      const maxLeft = track.clientWidth - cart.clientWidth - 20;
+
+      function step(now) {
+        if (!running) return;
+        const t = (now - startTime) / 1000;
+        const { a } = getParams();
+        const xMeters = 0.5 * a * t * t;
+        const px = 20 + xMeters * 45; // 缩放比例：1m = 45px
+        if (px >= maxLeft) {
+          cart.style.left = maxLeft + "px";
+          tVal.textContent = t.toFixed(2);
+          vVal.textContent = (a * t).toFixed(2);
+          running = false;
+          return;
+        }
+        cart.style.left = px + "px";
+        tVal.textContent = t.toFixed(2);
+        vVal.textContent = (a * t).toFixed(2);
+        animId = requestAnimationFrame(step);
+      }
+      animId = requestAnimationFrame(step);
+    }
+
+    forceSlider.addEventListener("input", () => { updateDisplay(); resetSim(); });
+    massSlider.addEventListener("input", () => { updateDisplay(); resetSim(); });
+    document.getElementById("startBtn").addEventListener("click", startSim);
+    document.getElementById("resetBtn").addEventListener("click", resetSim);
+
+    document.getElementById("recordBtn").addEventListener("click", () => {
+      const { F, m, a } = getParams();
+      count += 1;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>第 ${count} 组</td>
+        <td>${F.toFixed(1)}</td>
+        <td>${m.toFixed(1)}</td>
+        <td>${(1 / m).toFixed(2)}</td>
+        <td>${a.toFixed(2)}</td>
+      `;
+      recordBody.appendChild(tr);
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      recordBody.innerHTML = "";
+      count = 0;
+    });
+
+    updateDisplay();
+  </script>
+</body>
+</html>
